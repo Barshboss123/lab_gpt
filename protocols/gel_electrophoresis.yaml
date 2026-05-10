@@ -1,0 +1,69 @@
+name: Agarose Gel Electrophoresis
+description: Separate and visualize DNA fragments by size using agarose gel electrophoresis
+
+steps:
+  - step: 1
+    title: Prepare agarose solution
+    instruction: >
+      Weigh out agarose powder. For a 1 percent gel, use 1 gram per 100 milliliters of
+      1x TAE or TBE buffer. Transfer to an Erlenmeyer flask.
+    notes: Use 0.8 percent for large fragments over 5 kb; 2 percent for fragments under 500 bp.
+
+  - step: 2
+    title: Melt the agarose
+    instruction: >
+      Microwave the agarose solution in 30-second bursts, swirling between each burst,
+      until the solution is fully clear with no visible particles. This usually takes
+      90 to 120 seconds total.
+    notes: Use heat-resistant gloves. The solution is very hot and can boil over suddenly.
+
+  - step: 3
+    title: Cool the agarose
+    instruction: >
+      Allow the agarose to cool to approximately 55 to 60 degrees Celsius — hot but
+      comfortable to hold through the flask. Swirl occasionally to release heat evenly.
+    notes: Pouring too hot will warp the gel tray; too cool and the gel sets before you can pour.
+
+  - step: 4
+    title: Add ethidium bromide or SYBR Safe
+    instruction: >
+      Add ethidium bromide to a final concentration of 0.5 micrograms per milliliter,
+      or add SYBR Safe dye per the manufacturer's instructions. Swirl gently to mix.
+    notes: >
+      Ethidium bromide is a mutagen — wear gloves and dispose of waste properly.
+      SYBR Safe is a safer alternative with slightly lower sensitivity.
+
+  - step: 5
+    title: Pour the gel
+    instruction: >
+      Place the gel tray in the casting apparatus with end dams in place. Pour the
+      agarose solution slowly to avoid bubbles. Insert the comb at the appropriate position.
+    notes: Pop any surface bubbles with a pipette tip or a gentle flame.
+    timer_minutes: 30
+
+  - step: 6
+    title: Load samples
+    instruction: >
+      Once the gel is fully set, remove the comb and end dams. Place the gel tray in
+      the electrophoresis tank and cover with 1x running buffer. Mix each DNA sample
+      with 6x loading dye and load 5 to 10 microliters per lane. Load the DNA ladder
+      in the first lane.
+    notes: Run buffer level should cover the gel by 1 to 2 millimeters.
+
+  - step: 7
+    title: Run the gel
+    instruction: >
+      Connect the electrodes — DNA migrates toward the positive red electrode. Run at
+      80 to 120 volts. A 1 percent gel with 100 base pair fragments typically runs
+      for 30 to 45 minutes. Monitor the dye front to avoid running samples off the gel.
+    notes: >
+      Higher voltage speeds the run but reduces resolution. Lower voltage gives sharper bands.
+    timer_minutes: 45
+
+  - step: 8
+    title: Image the gel
+    instruction: >
+      Turn off the power supply and remove the gel. Place it on the UV transilluminator
+      or in the gel imaging system. Capture an image at the appropriate wavelength for
+      your dye. Compare band sizes to the ladder.
+    notes: Minimize UV exposure time to prevent DNA nicking if you plan to gel-purify bands.

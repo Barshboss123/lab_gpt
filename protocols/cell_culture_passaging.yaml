@@ -1,0 +1,77 @@
+name: Cell Culture Passaging
+description: Subculture adherent mammalian cells to maintain healthy growing cultures
+
+steps:
+  - step: 1
+    title: Warm reagents
+    instruction: >
+      Pre-warm DMEM complete medium, PBS, and trypsin-EDTA solution in a 37 degree
+      Celsius water bath for at least 15 minutes before use.
+    notes: Cold reagents stress cells and reduce viability.
+    timer_minutes: 15
+
+  - step: 2
+    title: Inspect the culture
+    instruction: >
+      Examine the flask under the microscope. Confirm cells are 80 to 90 percent
+      confluent, morphology looks healthy, and the medium is not too acidic (bright yellow).
+    notes: Do not passage cells that appear stressed, contaminated, or over-confluent.
+
+  - step: 3
+    title: Aspirate spent medium
+    instruction: >
+      In the biosafety cabinet, aspirate the spent medium from the flask. Tilt the
+      flask to remove as much as possible without touching the cell layer.
+    notes: All waste is potentially biohazardous — dispose in the appropriate container.
+
+  - step: 4
+    title: Wash with PBS
+    instruction: >
+      Add 5 to 10 milliliters of pre-warmed PBS to the flask. Gently rock the flask
+      to wash the cell layer, then aspirate the PBS completely.
+    notes: The PBS wash removes residual serum, which inhibits trypsin.
+
+  - step: 5
+    title: Add trypsin
+    instruction: >
+      Add 1 to 2 milliliters of pre-warmed trypsin-EDTA to a T-25 flask, or 2 to 3
+      milliliters to a T-75. Tilt the flask to coat the entire cell layer, then
+      aspirate the excess, leaving only a thin layer.
+    notes: Using excess trypsin increases damage to cell surface proteins.
+
+  - step: 6
+    title: Incubate with trypsin
+    instruction: >
+      Place the flask in the 37 degree incubator for 3 to 5 minutes. Check under the
+      microscope every minute — cells should round up and detach when you gently tap
+      the side of the flask.
+    notes: >
+      Over-trypsinization damages cells. If cells are not detaching after 5 minutes,
+      return to the incubator for 1 to 2 more minutes.
+    timer_minutes: 5
+
+  - step: 7
+    title: Neutralize trypsin and collect cells
+    instruction: >
+      Add 5 to 8 milliliters of pre-warmed complete medium to neutralize the trypsin.
+      Pipette up and down gently to break up cell clumps and create a single-cell
+      suspension. Transfer the cell suspension to a 15 milliliter conical tube.
+    notes: Avoid harsh pipetting, which lyses cells.
+
+  - step: 8
+    title: Centrifuge
+    instruction: >
+      Centrifuge the cell suspension at 300 times g for 5 minutes at room temperature.
+    notes: Higher speeds or longer times can damage the cell pellet.
+    timer_minutes: 5
+
+  - step: 9
+    title: Resuspend and seed new flask
+    instruction: >
+      Aspirate the supernatant carefully without disturbing the pellet. Resuspend the
+      pellet in an appropriate volume of fresh complete medium. Seed new flasks at the
+      desired split ratio — typically 1 to 4 or 1 to 6 for fast-growing lines.
+      Return flasks to the 37 degree, 5 percent CO2 incubator.
+    notes: >
+      Record the passage number, date, and split ratio. Label new flasks clearly.
+      Check cells after 24 hours to confirm attachment.

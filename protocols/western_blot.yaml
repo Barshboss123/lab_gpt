@@ -1,0 +1,103 @@
+name: Western Blot
+description: Detect specific proteins in a sample using gel electrophoresis and antibody probing
+
+steps:
+  - step: 1
+    title: Prepare cell lysate
+    instruction: >
+      Aspirate media from cells and rinse once with ice-cold PBS. Add RIPA lysis buffer
+      supplemented with protease and phosphatase inhibitor cocktail — use 200 microliters
+      per well of a 6-well plate. Scrape cells on ice and transfer to a pre-chilled tube.
+    notes: Work fast and keep everything on ice to prevent protein degradation.
+
+  - step: 2
+    title: Lyse and clear lysate
+    instruction: >
+      Incubate the lysate on ice for 30 minutes with occasional vortexing every 5 minutes.
+      Centrifuge at 14,000 times g for 15 minutes at 4 degrees Celsius. Transfer the
+      supernatant to a fresh tube and discard the pellet.
+    notes: The pellet contains cell debris and nuclei.
+    timer_minutes: 30
+
+  - step: 3
+    title: Quantify protein
+    instruction: >
+      Measure protein concentration using the BCA or Bradford assay according to the
+      kit instructions. Prepare a standard curve with BSA standards alongside samples.
+      Read absorbance and calculate concentration from the standard curve.
+    notes: Aim for consistent loading of 20 to 50 micrograms of total protein per lane.
+
+  - step: 4
+    title: Prepare samples for loading
+    instruction: >
+      Mix equal amounts of protein from each sample with 4x Laemmli sample buffer to
+      a final 1x concentration. Add beta-mercaptoethanol to 5 percent if using reducing
+      conditions. Boil samples at 95 degrees Celsius for 5 minutes.
+    notes: >
+      For certain membrane proteins (e.g., GPCRs), boiling may cause aggregation —
+      heat at 37 degrees for 30 minutes instead.
+    timer_minutes: 5
+
+  - step: 5
+    title: Cast or prepare SDS-PAGE gel
+    instruction: >
+      Prepare or obtain a pre-cast SDS-PAGE gel of appropriate percentage — use 10 to
+      12 percent for proteins 20 to 100 kilodaltons, 8 percent for larger proteins.
+      Assemble in the electrophoresis apparatus and add 1x SDS running buffer.
+    notes: Pre-cast gels save time and give consistent results.
+
+  - step: 6
+    title: Load and run the gel
+    instruction: >
+      Load pre-stained protein ladder in the first lane and 20 to 50 micrograms of each
+      sample in subsequent lanes. Run at 80 volts through the stacking gel, then
+      increase to 120 volts through the resolving gel — approximately 90 minutes total.
+    notes: Monitor the dye front — stop when it reaches the bottom of the gel.
+    timer_minutes: 90
+
+  - step: 7
+    title: Transfer to membrane
+    instruction: >
+      Assemble the transfer sandwich: sponge, filter paper, gel, PVDF or nitrocellulose
+      membrane (pre-wet PVDF in methanol for 30 seconds), filter paper, sponge.
+      Transfer at 100 volts for 60 minutes in ice-cold transfer buffer, or use a
+      semi-dry system per manufacturer's instructions.
+    notes: Keep the transfer buffer cold — use an ice pack or run in a cold room.
+    timer_minutes: 60
+
+  - step: 8
+    title: Block the membrane
+    instruction: >
+      Remove the membrane and place in a container. Block with 5 percent non-fat dry
+      milk or BSA in TBST for 1 hour at room temperature on a rocking platform.
+    notes: Use BSA blocking for phospho-specific antibodies — milk contains casein, a phosphoprotein.
+    timer_minutes: 60
+
+  - step: 9
+    title: Incubate with primary antibody
+    instruction: >
+      Discard blocking solution. Add primary antibody diluted in blocking buffer per
+      the manufacturer's recommendation — typically 1 to 500 to 1 to 2000.
+      Incubate overnight at 4 degrees Celsius on a rocking platform.
+    notes: Longer incubation generally improves signal. Antibody solutions can be reused 2 to 3 times.
+
+  - step: 10
+    title: Wash and apply secondary antibody
+    instruction: >
+      Wash the membrane 3 times with TBST for 10 minutes each wash. Add HRP-conjugated
+      secondary antibody diluted 1 to 5000 to 1 to 10,000 in blocking buffer. Incubate
+      for 1 hour at room temperature on a rocking platform.
+    notes: Use the appropriate host secondary — anti-rabbit for rabbit primary, anti-mouse for mouse primary.
+    timer_minutes: 60
+
+  - step: 11
+    title: Detect signal
+    instruction: >
+      Wash the membrane 3 times with TBST for 10 minutes each. Apply ECL substrate
+      per kit instructions — mix the two reagents and pipette evenly over the membrane.
+      Incubate for 1 to 5 minutes. Image using a chemiluminescence imager or X-ray film.
+    notes: >
+      Exposure time varies widely by protein abundance and antibody quality — start
+      with a 30-second exposure and adjust up or down. Strip and re-probe for a loading
+      control such as beta-actin or GAPDH.
+    timer_minutes: 5

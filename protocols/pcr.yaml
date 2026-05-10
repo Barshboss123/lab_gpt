@@ -1,0 +1,58 @@
+name: PCR Protocol
+description: Standard polymerase chain reaction for DNA amplification
+
+steps:
+  - step: 1
+    title: Prepare reagents
+    instruction: >
+      Thaw all reagents on ice: template DNA, primers, dNTP mix, and polymerase buffer.
+      Keep the DNA polymerase in the freezer until just before use.
+    notes: Thawing at room temperature degrades enzyme activity.
+
+  - step: 2
+    title: Set up master mix
+    instruction: >
+      In a 1.5 mL microcentrifuge tube, combine the following per reaction:
+      5 microliters of 10x buffer, 1 microliter of 10 millimolar dNTPs,
+      1 microliter of each primer at 10 micromolar, and water to bring the
+      volume to 49 microliters. Add 1 microliter of DNA polymerase last.
+    notes: Prepare master mix on ice. Scale up for multiple reactions.
+
+  - step: 3
+    title: Add template DNA
+    instruction: >
+      Aliquot 49 microliters of master mix into each PCR tube. Add 1 microliter
+      of template DNA to each tube for a final volume of 50 microliters.
+      Cap tubes tightly and briefly spin down in a microcentrifuge.
+    notes: Use 1 to 10 nanograms of genomic DNA or 1 to 100 picograms of plasmid DNA.
+
+  - step: 4
+    title: Initial denaturation
+    instruction: >
+      Place tubes in the thermocycler. Run the initial denaturation at 95 degrees
+      Celsius for 3 minutes.
+    notes: This fully denatures the template and activates hot-start polymerases.
+    timer_minutes: 3
+
+  - step: 5
+    title: PCR cycling
+    instruction: >
+      Run 30 to 35 cycles of: 95 degrees for 30 seconds denaturation,
+      55 to 65 degrees for 30 seconds annealing (use Tm minus 5 degrees for your primers),
+      and 72 degrees for 1 minute per kilobase of product for extension.
+    notes: Annealing temperature is critical — too low causes non-specific bands, too high reduces yield.
+
+  - step: 6
+    title: Final extension
+    instruction: >
+      After the last cycle, run a final extension at 72 degrees Celsius for 5 minutes
+      to complete any partial products.
+    notes: Skip this step if using a proofreading polymerase that lacks terminal transferase activity.
+    timer_minutes: 5
+
+  - step: 7
+    title: Hold and store
+    instruction: >
+      Hold at 4 degrees Celsius until you retrieve the samples. Transfer PCR products
+      to a labeled tube and store at minus 20 degrees Celsius for long-term storage.
+    notes: Run a gel to verify amplification before proceeding to downstream applications.
