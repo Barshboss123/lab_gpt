@@ -1,6 +1,7 @@
 from typing import Optional
-import anthropic
-from config import ANTHROPIC_API_KEY, MODEL, MAX_HISTORY_TURNS
+from google import genai
+from google.genai import types
+from config import GEMINI_API_KEY, MODEL, MAX_HISTORY_TURNS
 
 SYSTEM_PROMPT = """You are LabGPT, an AI voice assistant built for wet lab researchers. \
 You help scientists follow experimental protocols step by step, set timers, answer questions \
@@ -21,8 +22,8 @@ Celsius", "5 microliters", "two minutes").
 
 class LabAssistant:
     def __init__(self):
-        self._client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
-        self._history: list[dict] = []
+        self._client = genai.Client(api_key=GEMINI_API_KEY)
+        self._history: list[types.Content] = []
         self._protocol_context: Optional[str] = None
 
     def set_protocol_context(self, context: Optional[str]):
@@ -32,40 +33,30 @@ class LabAssistant:
         self._history = []
 
     def ask(self, question: str) -> str:
-        self._history.append({"role": "user", "content": question})
+        self._history.append(
+            types.Content(role="user", parts=[types.Part(text=question)])
+        )
 
-        system_blocks = [
-            {
-                "type": "text",
-                "text": SYSTEM_PROMPT,
-                "cache_control": {"type": "ephemeral"},
-            }
-        ]
+        system_instruction = SYSTEM_PROMPT
         if self._protocol_context:
-            system_blocks.append(
-                {
-                    "type": "text",
-                    "text": f"Current protocol context: {self._protocol_context}",
-                }
-            )
+            system_instruction += f"\n\nCurrent protocol context: {self._protocol_context}"
 
         try:
-            response = self._client.messages.create(
+            response = self._client.models.generate_content(
                 model=MODEL,
-                max_tokens=1024,
-                thinking={"type": "adaptive"},
-                system=system_blocks,
-                messages=self._history,
+                contents=self._history,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    max_output_tokens=1024,
+                ),
             )
-
-            reply = next(
-                (b.text for b in response.content if b.type == "text"),
-                "I'm sorry, I couldn't generate a response.",
-            )
-        except anthropic.APIError as exc:
+            reply = response.text or "I'm sorry, I couldn't generate a response."
+        except Exception as exc:
             reply = f"API error: {exc}"
 
-        self._history.append({"role": "assistant", "content": reply})
+        self._history.append(
+            types.Content(role="model", parts=[types.Part(text=reply)])
+        )
         self._trim_history()
         return reply
 

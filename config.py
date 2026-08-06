@@ -1,7 +1,7 @@
 import os
 
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
-MODEL = "claude-opus-4-7"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+MODEL = "gemini-2.5-flash"
 
 # Speech settings
 TTS_RATE = 155          # words per minute
